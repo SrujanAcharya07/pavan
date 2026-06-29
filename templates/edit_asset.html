@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Asset</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-body">
+    <div class="page-shell">
+        <header class="app-header">
+            <div>
+                <h1>Edit Asset</h1>
+                <p>Update the report entry before saving changes.</p>
+            </div>
+            <a class="button-link" href="/report">Cancel</a>
+        </header>
+
+        <main class="card form-card">
+            <form method="POST">
+                <div class="form-group">
+                    <label for="asset_name">Asset Name</label>
+                    <input id="asset_name" type="text" name="asset_name" value="{{ asset[1] }}" required>
+                </div>
+                <div class="form-row">
+                    <select name="asset_type">
+                        <option {% if asset[2] == 'EC2' %}selected{% endif %}>EC2</option>
+                        <option {% if asset[2] == 'S3' %}selected{% endif %}>S3</option>
+                        <option {% if asset[2] == 'Database' %}selected{% endif %}>Database</option>
+                        <option {% if asset[2] == 'VM' %}selected{% endif %}>VM</option>
+                    </select>
+                    <select name="public_access">
+                        <option {% if asset[3] == 'Yes' %}selected{% endif %}>Yes</option>
+                        <option {% if asset[3] == 'No' %}selected{% endif %}>No</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <select name="encryption">
+                        <option {% if asset[4] == 'Yes' %}selected{% endif %}>Yes</option>
+                        <option {% if asset[4] == 'No' %}selected{% endif %}>No</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Save Changes</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
